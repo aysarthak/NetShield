@@ -1,0 +1,39 @@
+body {
+    font-family: Arial;
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    border-radius: 10px;
+}
+
+table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #334155;
+}
+
+th {
+    background-color: #38bdf8;
+    color: black;
+}
+
+.danger {
+    color: red;
+    font-weight: bold;
+}

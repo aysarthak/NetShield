@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NetShield Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>🚨 NetShield Dashboard</h1>
+
+<div class="card">
+    <h2>📊 Attack Distribution</h2>
+    <canvas id="chart"></canvas>
+</div>
+
+<div class="card">
+    <h2>📋 Alerts Log</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>IP Address</th>
+            <th>Activity</th>
+            <th>Time</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{row[0]}}</td>
+
+            {% if ip_counts[row[1]] > 50 %}
+                <td class="danger">{{row[1]}}</td>
+            {% else %}
+                <td>{{row[1]}}</td>
+            {% endif %}
+
+            <td>{{row[2]}}</td>
+            <td>{{row[3]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- GRAPH SCRIPT -->
+<script>
+    const labels = {{ ip_counts.keys() | list | tojson }};
+    const values = {{ ip_counts.values() | list | tojson }};
+
+    const data = {
+        labels: labels,
+        datasets: [{
+            label: 'Number of Attacks',
+            data: values,
+            backgroundColor: 'rgba(56, 189, 248, 0.7)',
+            borderColor: 'rgba(56, 189, 248, 1)',
+            borderWidth: 1
+        }]
+    };
+
+    const config = {
+        type: 'bar',
+        data: data,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: 'white'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: 'white'
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: 'white'
+                    },
+                    beginAtZero: true
+                }
+            }
+        }
+    };
+
+    new Chart(document.getElementById('chart'), config);
+</script>
+
+</body>
+</html>
